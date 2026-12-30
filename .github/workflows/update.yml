@@ -1,0 +1,28 @@
+name: update
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  metar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TOKEN: ${{ github.token }}
+    steps:
+      - name: Baghdad airport reports, last 24 hours
+        run: |
+          ok=0
+          for p in data site; do
+            if curl -fsS --retry 3 --retry-delay 5 -m 40 -A "baghdad-dust.github.io (thesis atlas)" "https://aviationweather.gov/api/$p/metar?ids=ORBI&format=json&hours=24" -o raw.json \
+              && jq -ce '[.[] | select(.icaoId=="ORBI") | {t: .obsTime, raw: .rawOb}] | select(length>0)' raw.json > now.json; then ok=1; break; fi
+          done
+          if [ "$ok" = 0 ]; then echo "::warning::no new reports, old file kept"; exit 0; fi
+          rm -rf out && mkdir out && mv now.json out/ && cd out
+          git init -q -b data
+          git add now.json
+          git -c user.name=update -c user.email=update@users.noreply.github.com commit -qm "Baghdad reports"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" data
