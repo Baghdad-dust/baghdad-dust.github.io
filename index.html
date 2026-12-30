@@ -3,12 +3,12 @@
 <title>أطلس عواصف بغداد</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="أطلس تفاعلي للعواصف الغبارية التي وصلت بغداد من 2015 إلى 2025">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light;--sky:#eba75f;--ink:#2b1307;--paper:#fff6e8;--teal:#0b5f66;--dust:#b23a0a;--brown:#3b1b0c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1,h2{font-family:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(27px,4vw,40px)}p{margin:0;max-width:66ch}
 h2+p,h1+p{margin-top:8px}.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:8px;background:none}
@@ -25,8 +25,8 @@ small{font-size:14px}
 #m1{aspect-ratio:4/3;max-height:72vh}
 #load{position:absolute;inset:0;display:grid;place-items:center;font-weight:600}
 .side{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
-#clock{font:700 34px/1.1 "Reem Kufi",Tahoma,sans-serif}
-.read b{display:block;font:700 44px/1.05 "Reem Kufi",Tahoma,sans-serif;color:#7d2403}
+#clock{font:700 28px/1.1 "Alexandria",Tahoma,sans-serif}
+.read b{display:block;font:700 38px/1.15 "Alexandria",Tahoma,sans-serif;color:#7d2403}
 .steps{display:grid;gap:6px}.steps button{background:#fff6e8;text-align:start;padding:7px 12px;line-height:1.35}
 .steps button[aria-pressed=true]{background:var(--teal);color:#fff}
 .time{direction:ltr;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 12px;align-items:center;margin-top:14px}
@@ -62,7 +62,7 @@ small{font-size:14px}
 <h2>62 حدث غبار وصل بغداد بين 2015 و2025</h2>
 <p>كل دائرة حدث، وكلما كبرت وغمقت زادت شدته. اضغط على واحدة حتى تشوف طريق الهواء اللي وصل بغداد ومصدر الغبار المحتمل.</p>
 <div class="seg" id="seg"></div>
-<div class="two"><div id="years"></div><div><div class="map"><canvas id="m2" role="img" aria-label="مسار الهواء ومصدر الغبار للحدث المختار"></canvas></div><h3 id="et" style="margin:14px 0 0;font:700 24px/1.2 'Reem Kufi',Tahoma,sans-serif"></h3><dl id="ev"></dl></div></div>
+<div class="two"><div id="years"></div><div><div class="map"><canvas id="m2" role="img" aria-label="مسار الهواء ومصدر الغبار للحدث المختار"></canvas></div><h3 id="et" style="margin:14px 0 0;font:700 24px/1.2 'Alexandria',Tahoma,sans-serif"></h3><dl id="ev"></dl></div></div>
 </div></section>
 
 <style>
@@ -102,7 +102,7 @@ let F=[],V=[],E=[],C=[],D=[],i=31,ev='E039',fil=-1,dd=0,timer=0,ims=[];
 const LAB=[['العراق',42.6,32.0],['سوريا',38.3,35.4],['الأردن',36.9,31.2],['السعودية',42,29.2],['إيران',48.3,34.6],['تركيا',38.5,37.5]],CITY=[['الموصل',43.13,36.34],['البصرة',47.78,30.51],['دمشق',36.29,33.51],['النجف',44.33,32.0],['الكويت',47.98,29.37]];
 const LAB2=[['العراق',43.2,31.4],['سوريا',38.5,35],['السعودية',42,27],['إيران',49.5,34],['تركيا',34,39],['مصر',29.5,27],['البحر المتوسط',29.5,34]];
 function base(cv,b){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.scale(r,r);
- const s=Math.max(w/((b[2]-b[0])*K),h/(b[3]-b[1])),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,X=x=>w/2+(x-cx)*K*s,Y=y=>h/2-(y-cy)*s;
+ const s=Math.min(w/((b[2]-b[0])*K),h/(b[3]-b[1])),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,X=x=>w/2+(x-cx)*K*s,Y=y=>h/2-(y-cy)*s;
  c.fillStyle='#8dbab6';c.fillRect(0,0,w,h);c.lineJoin='round';
  for(const iq of [0,1])for(const g of C){if((g.n==='IRQ')!=iq)continue;c.beginPath();for(const q of g.r){q.forEach((p,j)=>c[j?'lineTo':'moveTo'](X(p[0]),Y(p[1])));c.closePath()}c.fillStyle=iq?'#fff1d8':'#f0d9b4';c.fill();c.strokeStyle=iq?'#5b2c12':'#b98f5e';c.lineWidth=iq?1.8:1;c.stroke()}
  return {c,X,Y,w,h}}
