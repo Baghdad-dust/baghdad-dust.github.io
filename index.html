@@ -108,14 +108,16 @@ function read(r){const m=r.raw.split(/ (?:TEMPO|BECMG|NOSIG|RMK)\b/)[0],w=m.spli
  return {t:r.t*1000,v,d:w.some(x=>DUST.test(x)),w:k?Math.round(k[1]*(k[2]==='KT'?1.852:3.6)):null}}
 const storm=x=>x.d&&x.v!=null&&x.v<1000,far=v=>v>=1e4?'10 كم أو أكثر':v>=1000?v/1000+' كم':v+' م';
 const clock=t=>{const d=new Date(t+3*H),h=d.getUTCHours();return `${h%12||12}:${String(d.getUTCMinutes()).padStart(2,'0')} ${h<12?'صباحاً':h<15?'ظهراً':'مساءً'}`},day=t=>Math.floor((t+3*H)/864e5);
+function ago(ms){const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60),r=m%60,M=r===1?'دقيقة':r===2?'دقيقتين':r<=10?r+' دقايق':r+' دقيقة',Q=['','ساعة','ساعتين','3 ساعات'][h];
+ return m<1?'هسة':'قبل '+(h?Q+(r?' و'+M:''):M)}
 function judge(rows,now){const a=rows.map(read).filter(x=>x.t<=now+H/2).sort((x,y)=>y.t-x.t),x=a.find(q=>q.v!=null);
  if(!x||now-x.t>3*H)return ['s0','ماكو معلومات حديثة','آخر تقرير '+(x?'قديم ('+(day(x.t)===day(now)?'':'يوم سابق، ')+clock(x.t)+')':'ما وصل')+'. ما نكدر نكول أكو عاصفة لو لا.'];
- const info=`الرؤية ${far(x.v)}${x.w==null?'':x.w===0?'، والرياح ساكنة':`، والرياح ${x.w} كم/س`}. آخر تقرير ${clock(x.t)}.`;
+ const info=`الرؤية ${far(x.v)}${x.w==null?'':x.w===0?'، والرياح ساكنة':`، والرياح ${x.w} كم/س`}. آخر تقرير ${clock(x.t)} (${ago(now-x.t)}).`;
  if(storm(x))return ['s2',`نعم، عاصفة ${x.v<=200?'شديدة':x.v<=500?'متوسطة':'خفيفة'}`,info];
  const p=a.find(q=>storm(q)&&day(q.t)===day(now)),e=p?` انسجلت عاصفة اليوم، وآخر تقرير بيها ${clock(p.t)}.`:'';
  if(x.d)return ['s1','أكو غبار، بس مو عاصفة',info+e];
  if(x.v<1000)return ['s1','الرؤية قليلة، والسبب مو غبار',info+e];
- return ['s3','لا، ماكو عاصفة هسة',info+e]}
+ return ['s3',now-x.t>1.5*H?'ماكو عاصفة بآخر تقرير':'لا، ماكو عاصفة هسة',info+e]}
 function put(r){$('today').className='band '+r[0];if($('ans').textContent!==r[1])$('ans').textContent=r[1];$('why').textContent=r[2];
  $('wa').href='https://wa.me/?text='+encodeURIComponent(r[0]==='s0'?'أطلس عواصف بغداد\nhttps://baghdad-dust.github.io':`الغبار ببغداد: ${r[1]}. ${r[2]}\nhttps://baghdad-dust.github.io`)}
 let last=null;
